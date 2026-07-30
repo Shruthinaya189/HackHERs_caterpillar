@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # .gitignore for the smart-rental-tracking project
 # Python bytecode and caches
 __pycache__/
@@ -38,3 +39,33 @@ ai-services/**/test_stats.json
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/
+=======
+# Node / React
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.production
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large Trained Model Artifacts (re-generated on startup if missing)
+# ai-services/module2_anomaly_search/trained_models/
+>>>>>>> origin/main
