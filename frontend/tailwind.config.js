@@ -1,31 +1,35 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
   content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        display: ['"Outfit"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'Consolas', 'monospace'],
-      },
       colors: {
         cat: {
-          yellow: '#FFCD00',
-          black: '#111111',
-          dark: '#090D16',
+          yellow: {
+            DEFAULT: '#FFCD00', // Classic CAT Yellow
+            hover: '#E5A900',
+            light: '#FFE47E',
+          },
+          black: {
+            DEFAULT: '#0F0F11',
+            light: '#18181B',
+            border: '#27272A',
+          },
+          gray: {
+            DEFAULT: '#71717A',
+            light: '#A1A1AA',
+            dark: '#3F3F46',
+          }
         }
       },
-      animation: {
-        'pulse-subtle': 'pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        'pulse-subtle': {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.5' },
-        },
+      fontSize: {
+        '4xs': ['0.55rem', { lineHeight: '0.8rem' }],
+        '3xs': ['0.65rem', { lineHeight: '0.95rem' }],
+        '2xs': ['0.7rem',  { lineHeight: '1rem' }],
       },
     },
   },

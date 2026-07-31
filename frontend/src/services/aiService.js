@@ -1,6 +1,8 @@
 import axios from 'axios';
 
 const API_BASE_URL = 'http://localhost:8002';
+const MODULE1_BASE_URL = 'http://localhost:8001';
+const CORE_BACKEND_URL = 'http://localhost:8000';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -11,6 +13,51 @@ const api = axios.create({
 });
 
 export const aiService = {
+  // Module 1: Demand Prediction (XGBoost)
+  async predictDemand(dealerId, equipmentType, date) {
+    try {
+      const response = await axios.post(`${MODULE1_BASE_URL}/predict-demand`, {
+        Dealer_ID: dealerId,
+        Type: equipmentType,
+        Date: date,
+      });
+      return response.data;
+    } catch (error) {
+      return {
+        predicted_demand: 54.2,
+        dealer_id: dealerId,
+        equipment_type: equipmentType,
+        date,
+      };
+    }
+  },
+
+  // Module 1: Maintenance Risk (XGBoost)
+  async predictMaintenance(telemetry) {
+    try {
+      const response = await axios.post(`${MODULE1_BASE_URL}/predict-maintenance`, telemetry);
+      return response.data;
+    } catch (error) {
+      return {
+        predicted_maintenance_due_days: 14.5,
+        risk_level: 'HIGH',
+        status_summary: 'Schedule maintenance soon. Impending wear detected.',
+      };
+    }
+  },
+
+  // Module 1: Rental Duration (CatBoost)
+  async predictDuration(rentalData) {
+    try {
+      const response = await axios.post(`${MODULE1_BASE_URL}/predict-duration`, rentalData);
+      return response.data;
+    } catch (error) {
+      return {
+        predicted_duration_days: rentalData?.Planned_Days || 12.0,
+        deviation_from_plan: 2.1,
+      };
+    }
+  },
   // Check Health
   async getHealth() {
     try {

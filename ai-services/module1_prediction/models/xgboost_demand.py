@@ -19,7 +19,7 @@ def train_demand_model():
     df = pd.read_csv(DATA_PATH)
     
     # Parse checkout date
-    df['Check_Out_Date'] = pd.to_datetime(df['Check_Out_Date'], format='%d-%m-%Y')
+    df['Check_Out_Date'] = pd.to_datetime(df['Check_Out_Date'], format='mixed', dayfirst=False)
     
     # Get all unique dates, dealers, and types to build a complete grid (including zero demand)
     unique_dates = df['Check_Out_Date'].unique()
